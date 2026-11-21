@@ -77,6 +77,7 @@
       reserve_wh: kap * (o.reserve_prozent ?? 0) / 100,
       standby_wh: (o.standby_w ?? 20) / 4,
       versorgt: o.versorgt ?? 'allgemein',                          // 'allgemein' | 'allgemein_und_tops'
+      tops_monate: o.tops_monate ?? null,                           // Wohnungen nur in diesen Monaten mitversorgen (null = immer)
     };
   }
 
@@ -415,7 +416,7 @@
       if (B) {
         entl = Math.min(bezug, B.entlade_wh, Math.max(0, soc - B.reserve_wh) * B.eta_entlade);
         soc -= entl / B.eta_entlade; bezug -= entl;
-        if (B.versorgt === 'allgemein_und_tops') {
+        if (B.versorgt === 'allgemein_und_tops' && (!B.tops_monate || B.tops_monate.includes(m))) {
           let R = 0; const r = {};
           for (const t of TOPS) { r[t] = Math.max(0, bedarf[t] - e[t]); R += r[t]; }
           entlTops = Math.min(R, B.entlade_wh - entl, Math.max(0, soc - B.reserve_wh) * B.eta_entlade);
