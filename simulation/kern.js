@@ -300,7 +300,8 @@
     const tageVoll = new Set(), tageLeer = new Set(), alleTage = new Set();
     const det = optionen.details
       ? { genutzt: new Float64Array(n), rest: new Float64Array(n), bezug_allg: new Float64Array(n), soc: new Float64Array(n),
-        temp: new Float64Array(n) }
+        temp: new Float64Array(n), e: Object.fromEntries(TOPS.map(t => [t, new Float64Array(n)])),
+        v: Object.fromEntries(TOPS.map(t => [t, new Float64Array(n)])) }
       : null;
 
     for (let i = 0; i < n; i++) {
@@ -475,7 +476,7 @@
       if (!monate[m]) monate[m] = { ueberschuss: 0, genutzt: 0, rest: 0, bezug_allg: 0, heizpatrone: 0 };
       const mo = monate[m];
       mo.ueberschuss += G; mo.genutzt += eGes; mo.rest += rest; mo.bezug_allg += bezug; mo.heizpatrone += hp;
-      if (det) { det.genutzt[i] = eGes; det.rest[i] = rest; det.bezug_allg[i] = bezug; det.soc[i] = soc; }
+      if (det) { det.genutzt[i] = eGes; det.rest[i] = rest; det.bezug_allg[i] = bezug; det.soc[i] = soc; for (const t of TOPS) { det.e[t][i] = e[t]; det.v[t][i] = vT[t]; } }
     }
 
     // Umrechnen in kWh und Geldflüsse
